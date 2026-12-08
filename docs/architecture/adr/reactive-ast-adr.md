@@ -414,3 +414,26 @@ reasoning for ADR-002…ADR-012 is in
   and as they are. A missing architecture spec is no longer reported, so a mistyped
   `specs.architecture` silently means no repository-wide rules. CatSpec's own repository keeps
   its single ADR log (`AGENTS.md` Rule 2).
+
+## ADR-029: CatSpec ships an Agent Skill from the repository and inside the `catspec` package
+
+- **Status:** Accepted · **Date:** 2026-12-08 · **Ref:** ADR-027
+- **Context:** Agents learn CatSpec today only from the `AGENTS.md` block (`init --agents`) and
+  the MCP server. Agent Skills (`SKILL.md`) are the common way to teach an agent a tool across
+  Claude Code, Codex, Cursor and others. They install from a public repository
+  (`npx skills add owner/repo`, skills.sh, ClawHub) or from installed npm packages
+  (`npx skills sync`). A skill that is copied by hand drifts from the CLI it describes.
+- **Decision:** One skill, `catspec`, lives at `skills/catspec/SKILL.md` in the repository
+  root, which is a standard discovery folder for `npx skills`, ClawHub and Claude Code plugins.
+  The build of the `catspec` package copies it to `dist/skills/catspec/SKILL.md`, which
+  `npx skills sync` reads from installed packages, so every published version ships the skill
+  that matches its CLI. The skill names only commands and MCP tools that exist; a test checks
+  every `catspec <command>` and MCP tool name in it against the CLI and the server. The skill
+  never installs or initialises CatSpec without the user's OK. Alternatives: the skill only
+  inside the package (a non-standard path that ClawHub and plugin manifests must be pointed at),
+  or only in the repository (installed users don't get it, and it can describe a newer CLI than
+  theirs).
+- **Consequences:** `npx skills add olyaolka23/CatSpec` and `npx skills sync` both work, and the
+  `catspec` package grows by about 4 KB. Changing a command means updating the skill in the same
+  PR, and the test fails until then. The root folder `skills/` holds agent instructions shipped
+  to users, not documentation, so `AGENTS.md` lists it under Exceptions.
