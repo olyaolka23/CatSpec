@@ -14,8 +14,10 @@ when its checks pass.
 
 1. Check that the repository uses CatSpec: it has `catspec.yaml` at its root. If it doesn't,
    don't set CatSpec up on your own. Tell the user, and run `npx catspec init` only if they ask.
-2. Use the CatSpec installed in the repository: `npx catspec --version` should print a version.
-   If CatSpec isn't installed, ask the user before installing it (`npm install -D catspec`).
+2. Use the CatSpec installed in the repository: `npx --no catspec --version` should print a
+   version (`--no` stops npx from downloading it). If it fails, CatSpec isn't installed: ask the
+   user before installing it (`npm install -D catspec`). Run every `catspec` command below
+   through npx, for example `npx catspec next <feature>`.
 3. If the CatSpec MCP server is connected, prefer its tools. They do the same as the commands
    below: `next_step` (`catspec next`), `start_stage` / `finish_stage` (`catspec stage`),
    `check_compliance` (`catspec check --spec`), `get_spec_context` (`catspec show`),
