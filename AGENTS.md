@@ -117,6 +117,7 @@ closing a feature (its Definition of Done needs all three operating systems).
 The standard root files stay where tools expect them: `README.md`, `AGENTS.md`,
 `CLAUDE.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`,
 `CODE_OF_CONDUCT.md`, and GitHub templates in `.github/`.
+The Agent Skill that CatSpec ships to users lives in `skills/catspec/SKILL.md` (ADR-029).
 
 ## Index
 
